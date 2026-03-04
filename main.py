@@ -25,6 +25,9 @@ async def main():
     dp.include_router(input_handlers.router)
     dp.include_router(edit_handlers.router)
     
+    # Drop pending updates
+    await bot.delete_webhook(drop_pending_updates=True)
+    
     # Start polling
     await dp.start_polling(bot)
 
